@@ -26,11 +26,17 @@ $ source scaffolderenv/bin/activate
 
 ## Project
 
+Once you've activated the virtualenv, fetch the source.
+
 ```
 $ git clone https://github.com/log2timeline/PlasoScaffolder.git
 ```
 
+And now you are ready to install dependencies and the tool itself.
+
 ## Dependencies
+
+The tool depends on few dependencies, all of which are listed in the `requirements.txt` file, use pip to install all the dependencies (it is not recommended to run pip outside of your virtualenv since it will ignore your operating system package manager).
 
 ```
 $ cd PlasoScaffolder
@@ -39,6 +45,34 @@ $ pip3 install -r requirements.txt
 
 ## Install and run the tool.
 
+Now it is time to install the tool itself.
+
 ```
 $ python3 setup.py build && python3 setup.py install
 ```
+
+And finally to run it, to generate files (n.b. you'll need to first fetch the source of whatever project you are adding code to, eg. plaso).
+
+```
+$ git clone https://github.com/log2timeline/plaso.git
+$ l2t_scaffolder.py 
+   == Starting the scaffolder ==
+Gathering all required information.
+
+Available definitions: 
+  [1] plaso
+  [2] timesketch
+Definition choice: *1*
+_plaso chosen._
+
+Path to the project root: *plaso*
+_Path [plaso] set as the project path._
+
+Name of the module to be generated. This can be something like "foobar sqlite" or "event analytics".
+
+This will be used for class name generation and file name prefixes.
+Module Name: 
+*...*
+```
+
+After that it is a simple manner of following the instructions given by the tool.
