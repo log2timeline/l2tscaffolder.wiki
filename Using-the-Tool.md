@@ -12,6 +12,7 @@ Let's go over these steps in more details.
 
 ## Virtualenv
 
+See more detailed instructions [here](/log2timeline/PlasoScaffolder/wiki/Running-scaffolder-in-virtualenv).
 ```
 $ virtualenv NAME
 ```
