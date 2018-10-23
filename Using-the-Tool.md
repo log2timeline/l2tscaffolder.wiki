@@ -62,17 +62,17 @@ Gathering all required information.
 Available definitions: 
   [1] plaso
   [2] timesketch
-Definition choice: *1*
-_plaso chosen._
+Definition choice: 1
+plaso chosen.
 
-Path to the project root: *plaso*
-_Path [plaso] set as the project path._
+Path to the project root: plaso
+Path [plaso] set as the project path.
 
 Name of the module to be generated. This can be something like "foobar sqlite" or "event analytics".
 
 This will be used for class name generation and file name prefixes.
 Module Name: 
-*...*
+...
 ```
 
 After that it is a simple manner of following the instructions given by the tool.
