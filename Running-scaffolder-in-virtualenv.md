@@ -1,6 +1,6 @@
 # Setting up scaffolder in virtualenv
 
-For development purposes, l2t_scaffolder can be installed using virtualenv.
+For development purposes, l2t_scaffolder can be installed using virtualenv (preferred method).
 
 **Note that this is intended for development use only, and if you aren't comfortable debugging package installation, this is not for you.**
 
@@ -23,7 +23,7 @@ sudo dnf install python3-virtualenv
 
 To install virtualenv on Ubuntu (or equivalent) run:
 ```
-sudo apt-get install python3-virtualenv
+sudo apt-get install python-virtualenv python3-virtualenv
 ```
 
 ### Installing build dependencies
@@ -37,8 +37,14 @@ sudo apt-get install libyaml-dev liblzma-dev
 
 To create a virtualenv:
 ```
-virtualenv scaffolderoenv
+virtualenv -p PATH_TO_PYTHON3 scaffolderoenv
 ```
+eg:
+
+```
+virtualenv -p /usr/bin/python3 scaffolderoenv
+```
+
 
 To activate the virtualenv:
 ```
