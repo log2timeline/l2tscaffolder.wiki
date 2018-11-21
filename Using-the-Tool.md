@@ -54,8 +54,18 @@ $ python3 setup.py build && python3 setup.py install
 
 And finally to run it, to generate files (n.b. you'll need to first fetch the source of whatever project you are adding code to, eg. plaso).
 
+The first step is to have a working git repo for the project you are about to generate code for, eg. plaso. You'll need to have your own fork of the project, clone your fork and then work from that one. Here is an example of fetching and syncing your personal fork:
+
 ```
-$ git clone https://github.com/log2timeline/plaso.git
+$ git clone https://github.com/kiddinn/plaso.git
+$ cd plaso
+$ git remote add upstream https://github.com/log2timeline/plaso.git
+$ git pull --rebase upstream master
+```
+
+Once this is ready you can start using the l2t_scaffolder tool.
+
+```
 $ l2t_scaffolder.py 
    == Starting the scaffolder ==
 Gathering all required information.
