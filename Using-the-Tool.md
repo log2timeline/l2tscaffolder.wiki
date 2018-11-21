@@ -14,13 +14,13 @@ Let's go over these steps in more details.
 
 See more detailed instructions [here](/log2timeline/PlasoScaffolder/wiki/Running-scaffolder-in-virtualenv).
 ```
-$ virtualenv NAME
+$ virtualenv -p PATH_TO_PYTHON3_BINARY NAME
 ```
 
 eg:
  
 ```
-$ virtualenv scaffolderenv
+$ virtualenv -p /usr/bin/python3 scaffolderenv
 $ source scaffolderenv/bin/activate
 ```
 
@@ -40,6 +40,7 @@ The tool depends on few dependencies, all of which are listed in the `requiremen
 
 ```
 $ cd PlasoScaffolder
+$ pip3 install --upgrade pip
 $ pip3 install -r requirements.txt
 ```
 
