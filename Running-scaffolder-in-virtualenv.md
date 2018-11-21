@@ -33,7 +33,7 @@ sudo apt-get install python-virtualenv python3-virtualenv
 sudo apt-get install libyaml-dev liblzma-dev
 ```
 
-## Setting up plaso in virtualenv
+## Setting up l2t_scaffolder in virtualenv
 
 To create a virtualenv:
 ```
