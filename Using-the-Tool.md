@@ -1,69 +1,33 @@
 # Use the tool
 
-There are few steps needed:
-1. Set up a virtualenv.
-2. Download tool
-3. Setup dependencies
-4. Install and run the tool.
+## Installation
 
-Let's go over these steps in more details.
+The first step is to install the tool here, follow the instructions [here](/log2timeline/L2tScaffolder/wiki/Installation)
 
-(more details to come soon, now very rough instructions)
+## Preparation
 
-## Virtualenv
-
-See more detailed instructions [here](/log2timeline/PlasoScaffolder/wiki/Running-scaffolder-in-virtualenv).
-```
-$ virtualenv -p PATH_TO_PYTHON3_BINARY NAME
-```
-
-eg:
- 
-```
-$ virtualenv -p /usr/bin/python3 scaffolderenv
-$ source scaffolderenv/bin/activate
-```
-
-## Project
-
-Once you've activated the virtualenv, fetch the source.
-
-```
-$ git clone https://github.com/log2timeline/PlasoScaffolder.git
-```
-
-And now you are ready to install dependencies and the tool itself.
-
-## Dependencies
-
-The tool depends on few dependencies, all of which are listed in the `requirements.txt` file, use pip to install all the dependencies (it is not recommended to run pip outside of your virtualenv since it will ignore your operating system package manager).
-
-```
-$ cd PlasoScaffolder
-$ pip3 install --upgrade pip
-$ pip3 install -r requirements.txt
-```
-
-## Install and run the tool.
-
-Now it is time to install the tool itself.
-
-```
-$ python3 setup.py build && python3 setup.py install
-```
-
-And finally to run it, to generate files (n.b. you'll need to first fetch the source of whatever project you are adding code to, eg. plaso).
-
-The first step is to have a working git repo for the project you are about to generate code for, eg. plaso. You'll need to have your own fork of the project, clone your fork and then work from that one. Here is an example of fetching and syncing your personal fork:
+Once the tool is installed you'll need to first fetch the source of whatever project you are adding code to, eg. plaso. The way l2t development is done is that you need to first create a fork of the main project into your own account, clone your fork and then work from that one. Here is an example of fetching and syncing your personal fork:
 
 ```
 $ git clone https://github.com/kiddinn/plaso.git
 $ cd plaso
 $ git remote add upstream https://github.com/log2timeline/plaso.git
 $ git pull --rebase upstream master
+$ git push
 ```
 
 Once this is ready you can start using the l2t_scaffolder tool.
+
+## Using the Tool
+
+The tool will guide you through it's use, the parameters are fairly simple:
+```
+l2t_scaffolder.py [DEFINITION]
+```
+
+Where definition is an optional parameter of the name of the project, eg. plaso, timesketch, etc.
+
+The simplest way to run the tool is to run it without any parameters and then follow the questions asked.
 
 ```
 $ l2t_scaffolder.py 
@@ -71,9 +35,9 @@ $ l2t_scaffolder.py
 Gathering all required information.
 
 Available definitions: 
-  [1] plaso
-  [2] timesketch
-Definition choice: 1
+  [0] plaso
+  [1] timesketch
+Definition choice: 0
 plaso chosen.
 
 Path to the project root: plaso
@@ -87,3 +51,13 @@ Module Name:
 ```
 
 After that it is a simple manner of following the instructions given by the tool.
+
+Some notes:
++ "__Name of the module__": this is used to create both the name of the class as well as filenames of the generated files, so if you choose something like: "New Awesome Parser" you'll end up with a parser/plugin file with the name of new_awesome_parser.py and a class name on the lines of NewAwesomeParserParser (depending on the scaffolder some text may be appended to the class name).
++ Each scaffolder will determine what questions need to be asked in order to successfully generate files, some may ask more than others, eg. the SQLite plugin will ask for SQL commands, and name of functions. That will be used to generate the skeleton of the code.
++ Once the tool has collected all answers to questions it will generate the required files, what it will do is:
+   + Create a feature branch inside the git repo
+   + Generate all the necessary files
+   + Add those files to the git client
+
+One the tool completes it's run, you can go to the git repo of the project you just generated the files and start completing them. The tool uses a template, often filled with TODOs or missing parts that need to be completed before the plugin/parser is ready for use. However it should get you started by generating all the necessary files as well as filling out the boiler plate code that is often needed.
