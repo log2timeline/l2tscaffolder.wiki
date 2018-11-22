@@ -7,7 +7,7 @@ There are two ways to install the tool:
 
 Let's cover both ways. But the first recommended step is to setup a virtualenv environment.
 
-Follow the instructions [here](/wiki/Running-scaffolder-in-virtualenv) or a quick method:
+Follow the instructions [here](log2timeline/L2tScaffolder/wiki/Virtualenv-Setup) or a quick method:
 
 ```
 $ virtualenv -p /usr/bin/python3 scaffolder
