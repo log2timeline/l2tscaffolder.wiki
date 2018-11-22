@@ -1,4 +1,4 @@
-#Installation
+# Installing the Tool
 
 There are two ways to install the tool:
 
