@@ -1,3 +1,1 @@
-Welcome to the PlasoScaffolder wiki!
-
-You may want to start with [how to use the tool](https://github.com/log2timeline/PlasoScaffolder/wiki/Using-the-Tool)
+All documentation has now been moved to [l2tscaffolder.readthedocs.io](https://l2tscaffolder.readthedocs.io/en/latest/sources/user/index.html)
